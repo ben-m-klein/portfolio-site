@@ -1,0 +1,111 @@
+---
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import Link from "@components/Link.astro";
+import { ABOUT, SITE, SOCIALS } from "@consts";
+---
+
+<PageLayout title={ABOUT.TITLE} description={ABOUT.DESCRIPTION}>
+    <Container>
+        <div class="space-y-10">
+            <div class="animate font-semibold text-black dark:text-white">
+                About
+            </div>
+            <div class="space-y-6">
+                <article class="animate space-y-4">
+                    <p>
+                        I am a software engineer based in the San Francisco Bay
+                        Area specializing in full-stack development and
+                        AI-integrated accessibility tools. Currently, I am a
+                        Graduate Research Assistant at San Francisco State
+                        University's SoundEye Lab. In this role, I serve as the
+                        lead developer for AMAVA, a research project focused on
+                        translating video input into real-time audio feedback
+                        for visually impaired users. My background includes
+                        technical support and independent full-stack projects,
+                        and I am currently pursuing a Graduate Certificate in
+                        Software Engineering at SFSU.
+                    </p>
+                </article>
+
+                <section class="animate space-y-4">
+                    <div class="font-semibold text-black dark:text-white">
+                        Education
+                    </div>
+                    <ul class="flex flex-col space-y-2">
+                        <li>
+                            <div class="font-medium text-black dark:text-white">
+                                San Francisco State University
+                            </div>
+                            <div class="text-sm opacity-75">
+                                Graduate Certificate in Software Engineering —
+                                Expected 2026
+                            </div>
+                        </li>
+                        <li>
+                            <div class="font-medium text-black dark:text-white">
+                                The Evergreen State College
+                            </div>
+                            <div class="text-sm opacity-75">
+                                B.S. Computer Science
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="animate space-y-4">
+                    <div class="font-semibold text-black dark:text-white">
+                        Skills
+                    </div>
+                    <ul class="flex flex-col space-y-1 text-sm">
+                        <li>
+                            <span class="font-medium text-black dark:text-white"
+                                >Languages:</span
+                            > Python, C++, JavaScript/TypeScript, SQL, C#
+                        </li>
+                        <li>
+                            <span class="font-medium text-black dark:text-white"
+                                >Frameworks & AI:</span
+                            > React, Next.js, PyTorch, YOLOv2
+                        </li>
+                        <li>
+                            <span class="font-medium text-black dark:text-white"
+                                >Tools & Platforms:</span
+                            > AWS, Linux (Bash/Zsh), Git, Docker, FFmpeg
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="animate space-y-4">
+                    <div class="font-semibold text-black dark:text-white">
+                        Contact
+                    </div>
+                    <ul class="flex flex-col space-y-1 text-sm">
+                        <li>
+                            <Link
+                                href={`mailto:${SITE.EMAIL}`}
+                                aria-label="Email Benjamin Klein"
+                            >
+                                {SITE.EMAIL}
+                            </Link>
+                        </li>
+                        <li>(360) 628-7418</li>
+                        {
+                            SOCIALS.map((SOCIAL) => (
+                                <li>
+                                    <Link
+                                        href={SOCIAL.HREF}
+                                        external
+                                        aria-label={`${SITE.NAME} on ${SOCIAL.NAME}`}
+                                    >
+                                        {SOCIAL.NAME}
+                                    </Link>
+                                </li>
+                            ))
+                        }
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </Container>
+</PageLayout>
